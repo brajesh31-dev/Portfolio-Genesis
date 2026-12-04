@@ -25,6 +25,7 @@ The intended Pages address is [BrajeshFolio on GitHub Pages](https://brajesh31-d
 - [Security and privacy](#security-and-privacy)
 - [Testing](#testing)
 - [Deployment](#deployment)
+- [Worked maintenance examples](#worked-maintenance-examples)
 - [Repository status](#repository-status)
 - [Troubleshooting](#troubleshooting)
 - [Frequently asked questions](#frequently-asked-questions)
@@ -48,7 +49,7 @@ See [personalization](docs/personalization.md) for per-field evidence and remain
 
 ## Using the portfolio
 
-Use Home for the introduction and public GitHub avatar. Open About for the profile and tools, or scroll through the two sticky-heading image galleries. The Projects link moves directly to the three project cards. Contact opens the footer with public GitHub, portfolio and email links.
+Use Home for the introduction and public GitHub avatar. Open About for the profile and tools, or scroll through the two sticky-heading image galleries. The Projects link moves directly to the three project cards. Contact opens the footer with public GitHub, portfolio, Instagram, X, YouTube and email links.
 
 | Need | Where to go |
 | --- | --- |
@@ -273,6 +274,181 @@ The Pages workflow runs validation before packaging the static site. The resulti
 
 The Pages path is tied to the repository slug. The canonical location uses `BrajeshFolio`. Follow the [deployment guide](docs/deployment.md) for settings, publication dependencies, readme schedule and recovery.
 
+## Worked maintenance examples
+
+### Trace a portfolio request
+
+Use this example when the home page loads but the project cards look incomplete. Open browser developer tools before reloading and enable the option to preserve the request log. Keep the page at the top on the first load.
+
+1. Find the `index.html` request and inspect its response title.
+2. Find `style.css` and the Tailwind distribution request in the network waterfall.
+3. Compare the origin for the hero image with the one serving the document.
+4. Follow the Projects anchor.
+5. Look for the three deferred screenshot requests and record their response types.
+6. Open the screenshot responses in the request inspector to confirm that each belongs to the intended card.
+7. Expand the current document in the Elements panel and inspect the matching card markup.
+
+This sequence distinguishes the portfolio document, presentation runtime and upstream media. A successful markup request alone cannot establish whether the runtime or images loaded. Conversely, a failed screenshot does not explain a missing stylesheet.
+
+| Network observation | Where to investigate |
+| --- | --- |
+| HTML points to a different site title | Deployed artifact and selected repository |
+| CSS appears twice from different origins | HTML links and extension-injected styles |
+| Tailwind file responds but browser rejects it | Subresource Integrity, CORS, and exact package bytes |
+| Images are initially absent from the waterfall | Scroll into range and inspect native lazy loading |
+| Card image responds with HTML | Upstream file was moved or access requires authentication |
+| Projects anchor changes the hash without scrolling | Duplicate or missing IDs and actual document height |
+
+### Verify a newly approved public résumé
+
+A verified résumé should be added only when the maintainer supplies or publishes a stable professional URL. Use a descriptive text link near the biography or footer to keep the navigation structure intact.
+
+1. Open the source on the maintainer's official profile or portfolio.
+2. Check whether the link points to an actual PDF, a public HTML résumé or a document viewer with additional access rules.
+3. Verify that a visitor without authentication can open it.
+4. Confirm with the public source that the visible document is intended for use as a résumé.
+5. Link to the existing public resource. Copy the file locally only when distribution permission and the review of public contents are clear.
+6. Review contact details in the résumé and keep unwanted personal identifiers out of the portfolio itself.
+7. Include a precise source record in the profile guide.
+
+A remote PDF link may open the browser's PDF viewer. A same-origin downloadable file needs an allowlist entry and deliberate `download` behavior. Test both keyboard activation and a touch device. Use a filename that identifies the owner and the document without encoding private account information.
+
+### Check an external social profile
+
+The first-party profile README can establish that Brajesh links a social account. It can also contain older references, multiple URLs for the same network, or badges that a simplified page reader omits. Check the raw Markdown source as well as its rendered view.
+
+| Signal | Meaning | Follow-up |
+| --- | --- | --- |
+| First-party link matches destination title | Evidence of a publicly identified account | Confirm correct URL in footer and JSON-LD |
+| Protected account returns a login prompt | Content is not independently visible | Confirm the handle through another first-party source before making profile claims |
+| Destination returns a successful generic page | The network works, but identity is unconfirmed | Inspect canonical link or page metadata |
+| Conflicting URLs for one network | Source is ambiguous | Keep the evidence register current and omit an uncertain destination |
+| Platform blocks automated clients | Automated check cannot establish page identity | Perform a browser-based check and record the access restriction |
+
+When correcting a link, open the final destination in an ordinary browser with a clean profile. Keep direct links in the portfolio, with no embedded account scripts or social widgets. Add `sameAs` only where the source and destination identify the same maintainer or an explicitly managed channel.
+
+### Check JSON-LD without a hosted site
+
+The structured data lives inside the opening document head. This local example loads the same graph used by crawlers and projects the entity types and identifiers.
+
+```powershell
+$source = Get-Content index.html -Raw
+$pattern = '(?s)<script type="application/ld\+json">(.+?)</script>'
+$json = [regex]::Match($source, $pattern).Groups[1].Value
+$graph = ($json | ConvertFrom-Json).'@graph'
+$graph | Select-Object '@type', '@id', url
+```
+
+Read `ProfilePage.mainEntity` and verify that its ID is the Person ID. Read `ProfilePage.isPartOf` and verify that its ID is the WebSite ID. These connections represent the existing page rather than separate navigable content.
+
+If the canonical slug changes, the HTML canonical link, the Open Graph URL, both absolute social image references, schema entity IDs, the sitemap, the robots sitemap reference and the 404 return link must agree. Check the exact leading capital letters and trailing slash. Update the deployment health check too.
+
+### Review the actual Pages artifact
+
+Generate the artifact locally after source and docs validation. Then run this example to compare the copied HTML and CSS with their source bytes.
+
+```powershell
+foreach ($path in 'index.html', 'style.css', '404.html', 'sitemap.xml') {
+    $source = Get-FileHash -LiteralPath $path
+    $artifact = Get-FileHash -LiteralPath (Join-Path _site $path)
+    [pscustomobject]@{
+        File = $path
+        Identical = $source.Hash -eq $artifact.Hash
+    }
+}
+```
+
+This packaging model copies source bytes. Unexpected differences indicate that you inspected an older artifact, changed the source after packaging, or changed the build contract. Browser runtime styling is generated after the artifact is loaded and does not affect file hashes.
+
+To check case-sensitive paths, compare the actual directory listing with references. This matters on Windows because a locally valid reference with different casing can fail on GitHub Pages.
+
+```powershell
+Get-ChildItem -LiteralPath _site/assetes -File |
+    Sort-Object Name |
+    Select-Object Name, Length
+```
+
+Check that the actual response to a future request for the preview file has an image content type. A custom 404 body can contain attractive branded text and still be the wrong response for an asset. Do not judge solely by text or screenshot.
+
+### Follow a deployment or README failure
+
+The Pages workflow has a separate validation job and deployment job. Use the first failed step to identify which boundary to review.
+
+```mermaid
+flowchart TD
+    Run[Open latest relevant workflow run] --> Validate{Validation successful?}
+    Validate -->|No| Source[Read assertion or artifact failure]
+    Validate -->|Yes| Upload{Artifact uploaded on main?}
+    Upload -->|No| Branch[Inspect trigger and branch]
+    Upload -->|Yes| Deploy{Pages deploy succeeded?}
+    Deploy -->|No| Settings[Inspect source and environment permissions]
+    Deploy -->|Yes| Health[Compare URL, title and public resources]
+```
+
+| Failure message or situation | Meaning | Inspect |
+| --- | --- | --- |
+| Unknown fragment | Link references an absent section | `href` and matching `id` in the HTML |
+| Unknown heading | Markdown target does not resolve | Link destination and heading slug |
+| `_site` already present | Build refuses to combine an older artifact with current files | Move previous output aside and rerun |
+| Upload step skipped | Main-branch condition was false | Trigger, ref and event name |
+| Deploy step skipped | Branch or dependency did not qualify | Main-branch condition and validation conclusion |
+| Deployment succeeded but health check failed | Published address or page evidence differs | Pages output URL and HTTP responses |
+| README block missing | Status updater could not identify its target | Both HTML comment markers in the README |
+| README workflow produced no commit | Generated text matched current repository text | Inspect job result independent of Git history |
+
+The README updater reads the GitHub deployment workflow's completed run and its jobs separately. It can report successful validation and skipped deployment on the same run. That distinction keeps the status row from implying that a verified artifact is already public.
+
+### Review external branches and commit provenance
+
+Independent project screenshots currently follow the public `main` branches of their own repositories. Review their requests when upstream projects reorganize screenshots or assets. Consider an immutable upstream commit URL for a screenshot when stable visual reproduction is more important than reflecting the newest documentation image. Verify that the referenced provenance and rights remain valid.
+
+For BrajeshFolio changes, use the actual date and explicit authorship. A filesystem snapshot or archive timestamp is an inventory clue. It does not identify an author or justify a historical Git date. Keep the local baseline and worktree diff available for comparison, and use Git to prove the one-file commit boundary.
+
+```text
+git show --name-only --format=oneline HEAD
+git log --date=iso-strict --format="%h %ad %s" -5
+git status --short
+```
+
+When the destination is genuinely available and authorized, compare `main` with its configured upstream before publishing. A divergent remote needs a normal reconciliation that preserves existing history. The portfolio baseline is not part of the Pages artifact.
+
+### Evaluate CSS reflow at a breakpoint
+
+1. Open the page at 820 pixels and inspect the original horizontal hero arrangement.
+2. Reduce the viewport to 761 pixels and inspect the last width before the mobile stack.
+3. Reduce it to 760 pixels and confirm the selected flex groups stack.
+4. Compare the new gallery and image dimensions with the desktop baseline.
+5. Inspect the widest `img` and right-hand hero group for minimum width issues.
+6. Repeat with browser zoom and a long project title in a temporary developer-tools edit.
+7. Reload the unmodified document and inspect the actual supported content.
+
+CSS flex children can grow based on their contents; shrinking a container alone may not fix overflow. Start by finding the specific child with the overflow and check its `min-width`, fixed dimensions, margins and any unbroken text. Preserve the original width of desktop galleries where possible.
+
+Use the following console check after the style runtime has loaded.
+
+```javascript
+const root = document.documentElement;
+const viewport = root.clientWidth;
+const overflow = root.scrollWidth - viewport;
+console.table({ viewport, overflow });
+```
+
+The result should be interpreted with scrollbars, browser zoom and true device emulation in mind. An outer browser window argument does not guarantee that exact CSS viewport.
+
+### Know what a local result can establish
+
+| Verified locally | Requires a live or independent check |
+| --- | --- |
+| A canonical tag and sitemap agree | Crawler has discovered the deployed address |
+| The JSON-LD parses | Search engine has indexed a profile result |
+| A card has a matching link and screenshot | Demo remains available after upstream changes |
+| A keyboard focus outline appears in Chromium | Accessibility across assistive technology combinations |
+| A workflow YAML passes static lint | The authenticated hosted job can deploy |
+| An updater preserves non-dynamic README text with sample input | Public GitHub API data and permissions when scheduled |
+| The source archive hash matches the original inventory | Historical authorship of earlier, unavailable revisions |
+
+For periodic follow-up, see the [technical maintenance runbook](docs/maintenance.md). For a compact explanation of the terms used here, see the [glossary](docs/glossary.md).
+
 ## Repository status
 
 <!-- portfolio-status:start -->
@@ -318,7 +494,7 @@ See [FAQ](FAQ.md) for evidence and contact questions.
 
 ## Project limits and future scope
 
-The browser Tailwind runtime is a third-party network dependency. The portfolio can still expose its text and links if it fails, though utility-based layout styling may be missing. The avatar is the public GitHub account image. A verified résumé and independently identified professional social URLs are absent. The three demos are maintained separately.
+The browser Tailwind runtime is a third-party network dependency. The portfolio can still expose its text and links if it fails, though utility-based layout styling may be missing. The avatar is the public GitHub account image. A verified résumé and LinkedIn destination are absent. The three demos are maintained separately.
 
 Priorities for further development include clearing inherited publishing rights, verifying deployment, testing more browsers and improving production measurements. See [roadmap](ROADMAP.md).
 
