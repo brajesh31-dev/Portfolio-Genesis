@@ -2,12 +2,12 @@
 
 ![BrajeshFolio banner for Brajesh Kumar](assetes/banner.svg)
 
-![GitHub Actions status for portfolio checks and Pages](https://github.com/brajesh31-dev/BrajeshFolio/actions/workflows/deploy-pages.yml/badge.svg?branch=main)
-![GitHub Actions status for README refresh](https://github.com/brajesh31-dev/BrajeshFolio/actions/workflows/readme-update.yml/badge.svg?branch=main)
+![GitHub Actions status for portfolio checks and Pages](https://github.com/brajesh31-dev/Portfolio-Genesis/actions/workflows/deploy-pages.yml/badge.svg?branch=main)
+![GitHub Actions status for README refresh](https://github.com/brajesh31-dev/Portfolio-Genesis/actions/workflows/readme-update.yml/badge.svg?branch=main)
 
 BrajeshFolio is the developer portfolio of Brajesh Kumar, an AI engineer and full-stack developer. Brajesh previously used the handle `brajesh31` and now publishes on GitHub as `brajesh31-dev`.
 
-The intended Pages address is [BrajeshFolio on GitHub Pages](https://brajesh31-dev.github.io/BrajeshFolio/). The workspace is prepared for that path. The current publication dependency is documented in the [handoff](PROJECT_HANDOFF.md).
+The portfolio is published through GitHub Actions to [BrajeshFolio on GitHub Pages](https://brajesh31-dev.github.io/Portfolio-Genesis/). The [handoff](PROJECT_HANDOFF.md) records the hosting configuration.
 
 ## Contents
 
@@ -272,7 +272,7 @@ See [testing and compatibility](docs/testing.md).
 
 The Pages workflow runs validation before packaging the static site. The resulting artifact is uploaded and deployed using GitHub Actions. Pages deployment writes use a separate job with Pages and OpenID permissions. The health check asserts the specific portfolio URL and fetches its title, styles, favicon, preview, sitemap and robots file.
 
-The Pages path is tied to the repository slug. The canonical location uses `BrajeshFolio`. Follow the [deployment guide](docs/deployment.md) for settings, publication dependencies, readme schedule and recovery.
+The Pages path is tied to the repository slug, `Portfolio-Genesis`. Follow the [deployment guide](docs/deployment.md) for settings, the README schedule and recovery.
 
 ## Worked maintenance examples
 
