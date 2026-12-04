@@ -4,6 +4,8 @@ about: Report a reproducible display, navigation, or deployment problem
 labels: bug
 ---
 
+# Portfolio bug
+
 ## What happened
 
 Give the URL or section anchor and the expected result.
