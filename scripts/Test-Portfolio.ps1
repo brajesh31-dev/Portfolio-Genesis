@@ -54,10 +54,13 @@ foreach ($match in [regex]::Matches($html, '\b(?:href|src)="([^"]+)"')) {
     }
 }
 
-$docs = @(Get-ChildItem $root -Filter *.md -File) + @(Get-ChildItem (Join-Path $root docs) -Filter *.md -File -Recurse)
+$docs = @(Get-ChildItem $root -Filter *.md -File) +
+    @(Get-ChildItem (Join-Path $root docs) -Filter *.md -File -Recurse) +
+    @(Get-ChildItem (Join-Path $root .github) -Filter *.md -File -Recurse)
 foreach ($doc in $docs) {
     $content = Get-Content -LiteralPath $doc.FullName -Raw
-    Require ($content -match '\A# ') "Missing title in $($doc.Name)"
+    $body = $content -replace '(?s)\A---\r?\n.*?\r?\n---\r?\n\s*', ''
+    Require ($body -match '\A# ') "Missing title in $($doc.Name)"
     Require ([regex]::Matches($content, '(?m)^```').Count % 2 -eq 0) "Unbalanced fences in $($doc.Name)"
     foreach ($match in [regex]::Matches($content, '\]\(([^)\s]+)\)')) {
         $target = $match.Groups[1].Value
