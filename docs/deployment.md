@@ -11,7 +11,7 @@
 
 ## Publication prerequisites
 
-The canonical Pages target is `https://brajesh31-dev.github.io/BrajeshFolio/`. The repository name must be `BrajeshFolio` for the standard project-site URL. The request also names `Portfolio-Genesis`, an existing empty repository. The deployment workflow targets the requested `BrajeshFolio` path. An administrator must settle the repository name and confirm publication rights before publishing inherited markup or bundled imagery.
+The canonical Pages target is `https://brajesh31-dev.github.io/Portfolio-Genesis/`, based on the current repository name. BrajeshFolio is the portfolio's public brand. The maintainer's publication permission for inherited materials is recorded in [NOTICE](../NOTICE.md).
 
 ## Artifact contract
 
@@ -38,7 +38,7 @@ flowchart TD
 ## Repository configuration
 
 1. Verify provenance in [NOTICE](../NOTICE.md) and [third-party licenses](../THIRD_PARTY_LICENSES.md).
-2. Confirm access to `brajesh31-dev/BrajeshFolio` and use `main` only after reviewing the remote history.
+2. Confirm access to `brajesh31-dev/Portfolio-Genesis` and use `main` only after reviewing the remote history.
 3. Under repository **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
 4. Keep deployment permissions scoped to the Pages job. The validation job uses read-only contents.
 5. Set the repository website to the successful Pages URL once verified. Add topics such as `portfolio`, `developer-portfolio`, `github-pages`, `html`, `css`, `tailwindcss` and `brajeshfolio`.
