@@ -14,6 +14,6 @@ Run `./scripts/Test-Portfolio.ps1`. Run `./scripts/Build-Pages.ps1` in a clean a
 
 ## Publish and maintain
 
-The intended source branch is `main` and the canonical path is `/BrajeshFolio/`. Preserve permissions and action pins. Keep workspaces and sensitive data outside artifacts. Do not backdate unsupported history, create release artifacts or change the repository slug without checking how the Pages path will change.
+The intended source branch is `main` and the canonical path is `/Portfolio-Genesis/`. Preserve permissions and action pins. Keep workspaces and sensitive data outside artifacts. Do not backdate unsupported history, create release artifacts or change the repository slug without checking how the Pages path will change.
 
 See [handoff](PROJECT_HANDOFF.md), [deployment](docs/deployment.md) and [NOTICE](NOTICE.md).
