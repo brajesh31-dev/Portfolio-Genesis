@@ -4,6 +4,8 @@ about: Report a stale claim, link, or credit
 labels: documentation
 ---
 
+# Content correction
+
 ## Location
 
 Give the page anchor or Markdown file and state the current wording.
