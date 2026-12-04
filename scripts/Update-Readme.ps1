@@ -1,6 +1,6 @@
 param([string]$Repository = $env:GITHUB_REPOSITORY)
 $ErrorActionPreference = 'Stop'
-if ($Repository -cne 'brajesh31-dev/BrajeshFolio') { throw 'Unexpected repository' }
+if ($Repository -cne 'brajesh31-dev/Portfolio-Genesis') { throw 'Unexpected repository' }
 
 $path = Join-Path (Split-Path $PSScriptRoot) README.md
 $original = Get-Content -LiteralPath $path -Raw
