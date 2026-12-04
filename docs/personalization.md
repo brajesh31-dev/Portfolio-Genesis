@@ -37,6 +37,8 @@ flowchart LR
 | Profile image | Public GitHub avatar depicting a hiker | [Avatar source](https://avatars.githubusercontent.com/u/196661072?v=4) |
 | Professional email | `brajesh31.dev@gmail.com` | [Official portfolio contact section](https://brajesh31.com/) |
 | Writing | Medium articles linked by the public profile | [Profile README](https://github.com/brajesh31-dev/brajesh31-dev) |
+| Social accounts | Brajesh Kumar on Instagram and X | [Instagram](https://www.instagram.com/_brajesh31/) and [X](https://x.com/lord_Brajesh), both linked from the raw profile README |
+| Video channel | Life Between Commits | [YouTube](https://www.youtube.com/@lifebetweencommit), linked from the raw profile README |
 
 The institution field establishes a public affiliation. It does not establish a degree, completion date or enrollment status.
 
@@ -73,10 +75,10 @@ flowchart LR
 
 ## External links and contact
 
-GitHub, the official portfolio, and writing links leave the site in the same tab. The mail link hands the address to the device's configured email handler. There are no form fields or embedded social widgets. The visible email address is deliberately public and is separate from local commit attribution.
+GitHub, the official portfolio, Instagram, X and YouTube links leave the site in the same tab. The mail link hands the address to the device's configured email handler. There are no form fields or embedded social widgets. The visible email address is deliberately public and is separate from local commit attribution.
 
 ## Evidence gaps
 
-A public résumé URL, specific degree details, and profile links for LinkedIn, Instagram and X were unavailable from the inspected sources. Some project names supplied for consideration lacked reachable first-party repositories or independently checkable implementation details. The project catalogue is limited to the three public repositories and working demos listed above.
+A public résumé URL and specific degree details were unavailable from the inspected sources. The raw profile README references two different LinkedIn URLs, neither of which could be independently validated. Some projects supplied for consideration lacked reachable first-party repositories or independently checkable implementation details. The project catalogue is limited to the three public repositories and working demos listed above.
 
 See [privacy](../PRIVACY.md) for browser requests and [SEO](seo.md) for canonical identity updates.
