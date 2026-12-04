@@ -453,7 +453,16 @@ For periodic follow-up, see the [technical maintenance runbook](docs/maintenance
 
 <!-- portfolio-status:start -->
 
-The first GitHub Actions refresh will report public repository counters, project status, documentation count and the latest completed Pages workflow.
+- Portfolio repository · 0 stars · 0 forks.
+- GitHub profile · 5 public repositories.
+- Technical documentation · 11 Markdown files.
+- Latest completed [workflow run](https://github.com/brajesh31-dev/Portfolio-Genesis/actions/runs/47409923210) · checks success · deployment success.
+
+Featured public repositories
+
+- [EduNexus](https://github.com/brajesh31-dev/EduNexus) · public, non-archived
+- [Taskora](https://github.com/brajesh31-dev/Taskora) · public, non-archived
+- [SkyCast](https://github.com/brajesh31-dev/SkyCast) · public, non-archived
 
 <!-- portfolio-status:end -->
 
