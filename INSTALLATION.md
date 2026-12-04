@@ -31,7 +31,7 @@ Use the existing workspace and a modern browser. The page uses HTML, CSS and the
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/` in the browser. The 404 home link is absolute to the production project path, so testing that link locally requires serving the artifact under `/BrajeshFolio/`. See the [Python HTTP server reference](https://docs.python.org/3/library/http.server.html).
+Open `http://127.0.0.1:8000/` in the browser. The 404 home link is absolute to the production project path, so testing that link locally requires serving the artifact under `/Portfolio-Genesis/`. See the [Python HTTP server reference](https://docs.python.org/3/library/http.server.html).
 
 ## Package the Pages artifact
 
