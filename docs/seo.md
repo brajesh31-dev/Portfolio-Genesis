@@ -14,7 +14,7 @@
 | --- | --- |
 | Browser title | Brajesh Kumar — Developer Portfolio |
 | Description | Plain-language summary covering full-stack work, AI and selected projects |
-| Canonical URL | `https://brajesh31-dev.github.io/BrajeshFolio/` |
+| Canonical URL | `https://brajesh31-dev.github.io/Portfolio-Genesis/` |
 | Author | Brajesh Kumar |
 | Social preview | Absolute PNG URL under `assetes/` with descriptive alt metadata |
 | Person | Brajesh Kumar with current and previous aliases and first-party links |
@@ -37,7 +37,7 @@ flowchart TD
     Crawler[Search crawler] --> Canonical
 ```
 
-The sitemap will live below `/BrajeshFolio/`. Under the robots exclusion protocol, crawlers look for robots rules at the origin root. The project-level `robots.txt` records the intended sitemap URL but does not control `brajesh31-dev.github.io` globally. Use verified webmaster submission so discovery does not depend on access to the root host configuration.
+The sitemap will live below `/Portfolio-Genesis/`. Under the robots exclusion protocol, crawlers look for robots rules at the origin root. The project-level `robots.txt` records the intended sitemap URL but does not control `brajesh31-dev.github.io` globally. Use verified webmaster submission so discovery does not depend on access to the root host configuration.
 
 ## Google Search Console
 
@@ -69,8 +69,8 @@ Follow the [Bing add and verify site guide](https://www.bing.com/webmasters/help
 
 ```powershell
 ./scripts/Test-Portfolio.ps1
-curl.exe -fsSI https://brajesh31-dev.github.io/BrajeshFolio/sitemap.xml
-curl.exe -fsSL https://brajesh31-dev.github.io/BrajeshFolio/
+curl.exe -fsSI https://brajesh31-dev.github.io/Portfolio-Genesis/sitemap.xml
+curl.exe -fsSL https://brajesh31-dev.github.io/Portfolio-Genesis/
 ```
 
 | Symptom | Check |
