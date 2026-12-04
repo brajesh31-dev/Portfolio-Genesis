@@ -514,4 +514,4 @@ Made with 💛 by brajesh31-dev
 
 ## License and third-party rights
 
-The repository includes a scoped [rights statement](LICENSE), [attribution notice](NOTICE.md) and [third-party register](THIRD_PARTY_LICENSES.md). The workspace contains inherited source and assets whose publication rights must be confirmed.
+Brajesh Kumar's original BrajeshFolio contributions are available under the [MIT License](LICENSE). See the [attribution notice](NOTICE.md) and [third-party register](THIRD_PARTY_LICENSES.md) for the inherited template, bundled artwork and externally hosted assets.
