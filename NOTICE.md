@@ -16,4 +16,4 @@ Brajesh Kumar maintains the portfolio personalization, developer profile, projec
 
 ## Publication decision
 
-Keep the original baseline local. Confirm permission for public distribution of the inherited template and each bundled icon or image before public pushing and enabling Pages. If permission arrives, record its source, scope and any required license text here. The original footer credit remains relevant even if redistribution permission is later confirmed.
+Keep the original baseline local. On 5 December 2026, Brajesh Kumar confirmed permission to publicly redistribute the supplied template and bundled PNGs for the portfolio publication. The confirmation does not specify a license for downstream reuse. Retain the original footer credit.
