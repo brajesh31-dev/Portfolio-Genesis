@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://brajesh31-dev.github.io/BrajeshFolio/sitemap.xml
+Sitemap: https://brajesh31-dev.github.io/Portfolio-Genesis/sitemap.xml
