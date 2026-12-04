@@ -17,7 +17,7 @@ The ignored `.baseline/` directory contains the 12 original workspace files and 
 
 ## Publication dependency
 
-The intended Pages address is `https://brajesh31-dev.github.io/BrajeshFolio/`. The public address returned 404 during initial inspection. The supplied workspace does not establish redistribution rights for the original template and bundled PNG assets. Resolve the [notice](NOTICE.md) before pushing the source or publishing the artifact. The empty `Portfolio-Genesis` repository and the requested `BrajeshFolio` slug represent separate targets unless the maintainer renames the former.
+The intended Pages address is `https://brajesh31-dev.github.io/BrajeshFolio/`. The public address returned 404 during initial inspection. The source is published on `Portfolio-Genesis/main` with maintainer-confirmed publication permission for the original template and bundled PNGs. See [NOTICE](NOTICE.md) for the MIT license scope. The current repository slug and intended Pages path differ.
 
 ## Continue maintenance
 
