@@ -20,7 +20,7 @@ BrajeshFolio serves a public static document. It has no onsite account, message 
 | unpkg | Serve the version-pinned Tailwind browser runtime |
 | GitHub avatar and raw content hosts | Serve the profile avatar and project screenshots |
 | Unsplash | Serve decorative gallery photos |
-| GitHub and the official portfolio | Open user-selected links |
+| GitHub, the official portfolio, Instagram, X and YouTube | Open user-selected links |
 
 The provider serving a request can receive network metadata such as IP address and user agent. Remote image tags suppress the HTTP Referer where explicitly declared. External project demos can have different data handling, including Taskora's local browser storage and SkyCast's weather lookups. Their behavior is outside the portfolio page.
 
