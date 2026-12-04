@@ -2,7 +2,7 @@ param([switch]$Online)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
-$siteUrl = 'https://brajesh31-dev.github.io/BrajeshFolio/'
+$siteUrl = 'https://brajesh31-dev.github.io/Portfolio-Genesis/'
 $html = Get-Content (Join-Path $root index.html) -Raw
 $css = Get-Content (Join-Path $root style.css) -Raw
 
