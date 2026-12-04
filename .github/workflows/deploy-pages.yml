@@ -1,0 +1,57 @@
+name: Portfolio checks and Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: ./scripts/Test-Portfolio.ps1
+        shell: pwsh
+      - run: ./scripts/Build-Pages.ps1
+        shell: pwsh
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+        id: publish
+      - name: Verify deployed portfolio
+        env:
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+        run: |
+          set -o pipefail
+          test "${PAGE_URL%/}/" = 'https://brajesh31-dev.github.io/BrajeshFolio/'
+          curl -fsSL --retry 3 --max-time 30 "${PAGE_URL%/}/" > deployed.html
+          grep -F '<title>Brajesh Kumar — Developer Portfolio</title>' deployed.html
+          for path in style.css assetes/favicon.svg assetes/social-preview.png robots.txt sitemap.xml; do
+            curl -fsS --retry 3 --max-time 30 -o /dev/null "${PAGE_URL%/}/$path"
+          done
