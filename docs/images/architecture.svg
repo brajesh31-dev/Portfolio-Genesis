@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-labelledby="title desc">
+  <title id="title">BrajeshFolio deployment architecture</title>
+  <desc id="desc">GitHub Actions validates HTML, CSS and assets, then uploads a static artifact to GitHub Pages. The visitor's browser loads the artifact and requests the Tailwind runtime and remote images.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#18181b"/></marker>
+  </defs>
+  <rect width="900" height="240" fill="#fff"/>
+  <g fill="#f4f4f5" stroke="#18181b" stroke-width="2">
+    <rect x="20" y="70" width="185" height="60" rx="6"/>
+    <rect x="250" y="70" width="185" height="60" rx="6"/>
+    <rect x="480" y="70" width="165" height="60" rx="6"/>
+    <rect x="690" y="70" width="185" height="60" rx="6"/>
+    <rect x="645" y="169" width="230" height="55" rx="6"/>
+  </g>
+  <g stroke="#18181b" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M205 100H244"/><path d="M435 100H474"/><path d="M645 100H684"/><path d="M780 130V163"/>
+  </g>
+  <g fill="#18181b" font-family="system-ui,sans-serif" font-size="17" text-anchor="middle">
+    <text x="112" y="107">HTML, CSS and assets</text>
+    <text x="342" y="107">Actions artifact</text>
+    <text x="562" y="107">GitHub Pages</text>
+    <text x="782" y="107">Visitor browser</text>
+    <text x="760" y="203">Tailwind and remote images</text>
+  </g>
+</svg>
