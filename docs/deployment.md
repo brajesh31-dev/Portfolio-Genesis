@@ -15,7 +15,7 @@ The canonical Pages target is `https://brajesh31-dev.github.io/Portfolio-Genesis
 
 ## Artifact contract
 
-The build script copies a fixed list of web files into `_site`. Local backup directories, Git internals, Markdown documentation and build scripts stay outside the artifact.
+The build script copies a fixed list of web files into `_site` and writes the tracked source commit in `revision.txt`. Local backup directories, Git internals, Markdown documentation and build scripts stay outside the artifact.
 
 ```mermaid
 flowchart TD
@@ -23,7 +23,7 @@ flowchart TD
     Check --> Build[Copy static allowlist]
     Build --> Artifact[Upload Pages artifact]
     Artifact --> Deploy[Deploy to github-pages]
-    Deploy --> Verify[Check URL, title and assets]
+    Deploy --> Verify[Check revision, URL, title and assets]
 ```
 
 | Request | Artifact file |
@@ -33,6 +33,7 @@ flowchart TD
 | Path that does not exist | `404.html` served by Pages |
 | Shared social card | `assetes/social-preview.png` |
 | Sitemap | `sitemap.xml` |
+| Deployed source identity | `revision.txt` |
 | Crawler notes | `robots.txt` under the project path |
 
 ## Repository configuration
@@ -50,7 +51,7 @@ See [GitHub's publishing-source guide](https://docs.github.com/en/pages/getting-
 
 Pull requests run local structural checks and packaging. Main pushes and manual main runs upload artifacts and deploy after validation. A resolved, pinned action revision is used for checkout, upload and deployment. GitHub supplies an OpenID token to the deployment job. The site needs no application secret.
 
-Post-deployment health checks require the expected project URL and page title. They also fetch stylesheet, favicon, PNG preview, robots file and sitemap. A stale or unrelated page at a reachable URL can still fail these checks.
+Post-deployment health checks require the expected project URL, the current workflow SHA in the served revision marker and the page title. If a CDN is still serving the previous revision, the check retries briefly before reporting a mismatch. They also fetch stylesheet, favicon, PNG preview, robots file and sitemap. A stale or unrelated page at a reachable URL can still fail these checks.
 
 ## Scheduled README updates
 
