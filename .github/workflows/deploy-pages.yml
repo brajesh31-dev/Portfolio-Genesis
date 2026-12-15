@@ -50,6 +50,15 @@ jobs:
         run: |
           set -o pipefail
           test "${PAGE_URL%/}/" = 'https://brajesh31-dev.github.io/Portfolio-Genesis/'
+          revision=''
+          for attempt in {1..10}; do
+            revision=$(curl -fsS --max-time 10 "${PAGE_URL%/}/revision.txt?sha=$GITHUB_SHA" || true)
+            if test "$revision" = "$GITHUB_SHA"; then
+              break
+            fi
+            sleep 5
+          done
+          test "$revision" = "$GITHUB_SHA"
           curl -fsSL --retry 3 --max-time 30 "${PAGE_URL%/}/" > deployed.html
           grep -F '<title>Brajesh Kumar — Developer Portfolio</title>' deployed.html
           for path in style.css assetes/favicon.svg assetes/social-preview.png robots.txt sitemap.xml; do
