@@ -18,7 +18,7 @@
 | Artifact | Allowlist build and inspection | Expected files present under `_site` |
 | Browser | Chromium and cross-browser spot checks | Viewport screenshots and observed interactions |
 | External links | HTTP responses plus manual destination checks | Status code and actual project or account identity |
-| Deployment | Pages workflow and live requests | Exact URL, workflow conclusion and live title |
+| Deployment | Pages workflow and live requests | Exact URL, workflow conclusion, live revision and title |
 | Search metadata | Canonical and JSON-LD validation | Consistent URLs and valid JSON |
 
 ## Structural checks
@@ -61,7 +61,7 @@ Inspect source and Network for unexpected forms, tracking, script domains, cross
 
 ## Deployment checks
 
-1. Check the published Pages job and commit.
+1. Check the published Pages job and compare the served `revision.txt` to the workflow commit, not the newest README-only update.
 2. Load the root with a trailing slash.
 3. Load stylesheet, favicon, preview PNG, sitemap and check content types.
 4. Open a deliberately nonexistent nested page. Follow its return link.
