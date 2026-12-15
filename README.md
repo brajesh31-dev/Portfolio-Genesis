@@ -24,6 +24,7 @@ The portfolio is published through GitHub Actions to [BrajeshFolio on GitHub Pag
 - [Performance](#performance)
 - [Security and privacy](#security-and-privacy)
 - [Testing](#testing)
+- [Repository checklist](docs/CHECKLIST.csv)
 - [Deployment](#deployment)
 - [Worked maintenance examples](#worked-maintenance-examples)
 - [Repository status](#repository-status)
@@ -505,7 +506,7 @@ See [FAQ](FAQ.md) for evidence and contact questions.
 
 The browser Tailwind runtime is a third-party network dependency. The portfolio can still expose its text and links if it fails, though utility-based layout styling may be missing. The avatar is the public GitHub account image. A verified résumé and LinkedIn destination are absent. The three demos are maintained separately.
 
-Priorities for further development include clearing inherited publishing rights, verifying deployment, testing more browsers and improving production measurements. See [roadmap](ROADMAP.md).
+Publication permission for the existing portfolio template and bundled assets is recorded in [NOTICE](NOTICE.md); it does not authorize downstream relicensing or new uses. Priorities for future work include repeatable release verification, cross-browser testing and production performance measurements. See [roadmap](ROADMAP.md).
 
 ## Contribution and governance
 
