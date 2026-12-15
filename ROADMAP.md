@@ -1,13 +1,17 @@
 # Roadmap
 
-## First maintain a trustworthy public baseline
+## Keep the current public baseline verifiable
 
-Resolve template and asset redistribution rights. Reconcile the requested GitHub repository slug with the canonical Pages URL. Verify the published build with real device widths, keyboard navigation and third-party resource inspection.
+- Preserve the current canonical Pages URL, the documented publication scope, and the original template attribution. The existing template and bundled images are not granted a new downstream license by this project. See [NOTICE](NOTICE.md) and the [third-party register](THIRD_PARTY_LICENSES.md) before adding or repackaging an asset.
+- Verify each deployment against the served revision marker, canonical metadata, and desktop/mobile navigation. For the three showcase cards, distinguish live demo availability from the accuracy of a project claim.
+- Keep public contact details, project titles, and experience claims grounded in first-party sources. Do not add résumé, education, or unrelated account details solely to fill a section.
 
-## Improve reliability after a lawful deployment
+## Improve reliability without redesigning the inherited template
 
-Evaluate locally compiled utility CSS if CDN reliability becomes a recurring issue. Treat this as a separately scoped change because it affects the runtime behavior of the inherited template. Add repeatable cross-browser accessibility and visual regression checks when there is a stable visual baseline.
+- Measure how the page behaves when one remote resource is missing. Keep keyboard links and project labels usable when a screenshot fails.
+- If the pinned utility CDN regularly fails, evaluate a locally compiled stylesheet separately. Require visual comparisons at 1440, 820, 390 and 320 pixels, preserve the supplied layout, and record why the dependency change is justified.
+- Add cross-browser coverage as a distinct effort. Chromium desktop and mobile-sized checks are not evidence about Safari or Firefox.
 
-## Improve evidence and discovery
+## Maintain discovery evidence
 
-Refresh project sources when repositories or demos change. Add publicly verified education and résumé records when authorized and reachable. Submit the actual sitemap from a verified webmaster property and keep crawl, indexing and ranking outcomes separate.
+Track confirmed technical SEO details separately from crawl, indexing, or ranking. Verify the published URL and sitemap before any webmaster submission. Update the [testing guide](docs/testing.md) when the evidence method changes; keep site or search claims explicit when they are unverified.
