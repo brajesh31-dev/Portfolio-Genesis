@@ -13,3 +13,9 @@ foreach ($file in $files) {
 foreach ($asset in $assets) {
     Copy-Item -LiteralPath (Join-Path $root assetes $asset) -Destination (Join-Path $output assetes)
 }
+
+$revision = git -C $root rev-parse --verify HEAD
+if ($LASTEXITCODE -ne 0 -or $revision -cnotmatch '^[0-9a-f]{40}([0-9a-f]{24})?$') {
+    throw 'Cannot resolve the source commit for the Pages artifact.'
+}
+Set-Content -LiteralPath (Join-Path $output 'revision.txt') -Value $revision -NoNewline
